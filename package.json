@@ -1,7 +1,7 @@
 {
-  "name": "bot",
+  "name": "impacta_bot",
   "version": "1.0.0",
-  "description": "",
+  "description": "An open-source, feature-rich bot for Fluxer, bringing the best functionalities from Discord and Telegram to your server.",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"

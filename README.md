@@ -1,5 +1,5 @@
 <div align="center">
-    <img src="assets/avatar.jpg" style="width:240px; border-radius: 50%;"/>
+    <img src="assets/avatar.png" style="width:240px; border-radius: 50%;"/>
     <h1>Impacta Bot</h1>
     <p>An open-source, feature-rich bot for Fluxer, bringing the best functionalities from Discord and Telegram to your server.</p>
     
