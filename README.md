@@ -1,7 +1,10 @@
 <div align="center">
     <img src="assets/avatar.png" style="width:240px; border-radius: 50%;"/>
     <h1>Impacta Bot</h1>
-    <!-- ... -->
+
+  [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square&labelColor=555555)](LICENSE)
+  [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square&labelColor=555555)](https://github.com/ghb-n/veloapp/pulls)
+
 </div>
 
 ---

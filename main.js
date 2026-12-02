@@ -1,7 +1,8 @@
 require('dotenv').config();
-const { Client, parsePrefixCommand } = require("@fluxerjs/core");
+const { Client, parsePrefixCommand, EmbedBuilder } = require("@fluxerjs/core");
 
 const PREFIX = "!";
+const OWNER_ID = process.env.OWNER_ID;
 const client = new Client();
 
 client.on("ready", () => {
@@ -21,6 +22,20 @@ client.on("messageCreate", async (message) => {
 
     const role = await guild.fetchRole(roleId);
 
+    const embed = new EmbedBuilder()
+      .setTitle('Hello!')
+      .setDescription('This is a Fluxer embed.')
+      .setColor(0x5865f2)
+      .addFields(
+        { name: 'Field 1', value: 'Value 1', inline: true }
+      )
+      .setFooter({ text: 'Powered by Fluxer.js' })
+      .setTimestamp();
+
+    await message.reply({ embeds: embed });
+  } catch (error) {
+    console.error('Failed to set up reaction role:', error);
+    await message.reply("Failed to find the role. Check if the ID is correct.");
   }
 
   const parsed = parsePrefixCommand(message.content, PREFIX);
@@ -34,6 +49,29 @@ client.on("messageCreate", async (message) => {
   if (command === 'hello') {
     const name = args[0] ?? 'there';
     await message.reply(`Hello, ${name}!`);
+  }
+
+  if (command === 'warn') {
+    if (message.author.id !== OWNER_ID) {
+      return message.reply("You don't have permission to use this command.");
+    }
+
+    const fullText = args.join(' ');
+    const parts = fullText.split('|');
+
+    if (parts.length < 2) {
+      return message.reply("Usage: `!warn Warn Title | Message with details`");
+    }
+
+    const title = parts[0].trim();
+    const description = parts[1].trim();
+
+    const embed = new EmbedBuilder()
+      .setTitle(`📢 ${title}`)
+      .setDescription(description)
+      .setColor('#FFA500')
+      .setTimestamp()
+      .setFooter({ text: `Warn was set by ${message.author.username}`});
   }
 });
 
