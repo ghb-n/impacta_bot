@@ -1,11 +1,7 @@
 <div align="center">
-    <img src="assets/avatar.jpg" width="240" style="border-radius: 50%;"/>
+    <img src="assets/avatar.jpg" width="240" style="border-radius: 50%;" />
     <h1>Impacta Bot</h1>
-    <p>An open-source, feature-rich bot for Fluxer, bringing the best functionalities from Discord and Telegram to your server.</p>
-    
-    <!-- Add these badges later when you set up CI/CD -->
-    <!-- ![Node.js Version](https://img.shields.io/badge/node-%3E%3D%2024-brightgreen) -->
-    <!-- ![License](https://img.shields.io/badge/license-MIT-blue) -->
+    <!-- ... -->
 </div>
 
 ---
