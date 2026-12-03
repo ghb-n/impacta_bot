@@ -1,0 +1,27 @@
+# ==========================================
+# Kubernetes ConfigMap for Impacta_Bot (Non-secret config)
+# ==========================================
+# FluxerHost will apply this to your namespace
+# Non-sensitive configuration only - secrets go in secret.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: impacta-bot-config
+  labels:
+    app: impacta-bot
+data:
+  # Server Configuration
+  SERVER_ID: ""                    # Guild ID where bot operates (optional but recommended)
+  WELCOME_CHANNEL_ID: ""           # Channel ID for welcome messages
+  LOG_CHANNEL_ID: ""               # Channel ID for audit logs
+  VERIFIED_ROLE_ID: ""             # Role ID for reaction role verification (✅)
+  AUTO_ROLE_ID: ""                 # Role ID given automatically on join
+  TICKET_CATEGORY_ID: ""           # Category ID for ticket channels
+  HEALTH_PORT: "3000"              # HTTP health/metrics port
+  COMMAND_COOLDOWN_MS: "3000"      # Global command cooldown in milliseconds
+  HEALTH_CORS_ORIGIN: "none"       # CORS origin for health endpoint (set to specific origin for production)
+  LOG_LEVEL: "info"                # Log level: debug, info, warn, error
+  NODE_ENV: "production"           # Node environment
+  PREFIX: "!"                      # Command prefix
+  # Data directory (mounted via PVC)
+  DATA_DIR: "/app/data"

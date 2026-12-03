@@ -1,0 +1,18 @@
+# ==========================================
+# Kubernetes PersistentVolumeClaim for Impacta_Bot
+# Data persistence for JSON storage files
+# ==========================================
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: impacta-bot-pvc
+  namespace: default
+  labels:
+    app: impacta-bot
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: standard  # Adjust for your cluster (e.g., gp3, standard, longhorn)

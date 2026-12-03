@@ -1,0 +1,122 @@
+# ==========================================
+# Kubernetes Deployment for Impacta_Bot (FluxerHost)
+# ==========================================
+# Apply with: kubectl apply -f k8s/
+# FluxerHost will build the image and deploy to your namespace
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: impacta-bot
+  labels:
+    app: impacta-bot
+    version: v1.0.0
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: impacta-bot
+  template:
+    metadata:
+      labels:
+        app: impacta-bot
+        version: v1.0.0
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "3000"
+        prometheus.io/path: "/metrics"
+    spec:
+      # Security: Run as non-root user (UID 1000 = node user in node:alpine)
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: impacta-bot
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+          image: impacta-bot:latest  # FluxerHost will replace with built image
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 3000
+              protocol: TCP
+          # Environment variables from ConfigMap and Secret
+          envFrom:
+            - configMapRef:
+                name: impacta-bot-config
+                optional: false
+            - secretRef:
+                name: impacta-bot-secrets
+                optional: false
+          # Health checks for Kubernetes
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          # Resource limits (adjust based on your FluxerHost quota)
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          # Volume mount for persistent data (PVC)
+          volumeMounts:
+            - name: bot-data
+              mountPath: /app/data
+              subPath: data
+            - name: tmp
+              mountPath: /tmp
+            - name: var-cache
+              mountPath: /var/cache
+            - name: var-run
+              mountPath: /var/run
+      # Volumes
+      volumes:
+        - name: bot-data
+          persistentVolumeClaim:
+            claimName: impacta-bot-pvc
+        - name: tmp
+          emptyDir: {}
+        - name: var-cache
+          emptyDir: {}
+        - name: var-run
+          emptyDir: {}
+---
+# ==========================================
+# PersistentVolumeClaim for Bot Data
+# ==========================================
+# Stores: reactionroles.json, cases.json, reminders.json, customCommands.json, bot.log
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: impacta-bot-pvc
+  labels:
+    app: impacta-bot
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: ""  # FluxerHost will provide appropriate storage class

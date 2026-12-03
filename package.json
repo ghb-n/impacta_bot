@@ -1,16 +1,33 @@
 {
-  "name": "impacta_bot",
+  "name": "impacta-bot",
   "version": "1.0.0",
   "description": "An open-source, feature-rich bot for Fluxer, bringing the best functionalities from Discord and Telegram to your server.",
-  "main": "index.js",
+  "main": "src/index.js",
   "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "docker:build": "docker build -t impacta-bot .",
+    "docker:run": "docker compose up -d",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
+  "keywords": [
+    "fluxer",
+    "bot",
+    "discord",
+    "moderation",
+    "utility"
+  ],
   "author": "",
   "license": "ISC",
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "dependencies": {
     "@fluxerjs/core": "^3.4.0",
-    "dotenv": "^18.0.10"
+    "dotenv": "^18.0.10",
+    "prom-client": "^15.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
   }
 }

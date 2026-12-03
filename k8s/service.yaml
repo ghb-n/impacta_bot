@@ -1,0 +1,23 @@
+# ==========================================
+# Kubernetes Service for Impacta_Bot
+# ==========================================
+# ClusterIP for internal metrics/health scraping
+apiVersion: v1
+kind: Service
+metadata:
+  name: impacta-bot
+  labels:
+    app: impacta-bot
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "3000"
+    prometheus.io/path: "/metrics"
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 3000
+      targetPort: 3000
+      protocol: TCP
+  selector:
+    app: impacta-bot
