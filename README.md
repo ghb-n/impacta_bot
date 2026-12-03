@@ -368,5 +368,5 @@ chore:    manutenção (deps, config, etc)
 ---
 
 <div align="center">
-  <sub>Feito com ❤️ para a comunidade Fluxer | <a href="https://github.com/seu-usuario/impacta_bot">GitHub</a></sub>
+  <sub>Feito com ❤️ para a comunidade Fluxer | <a href="https://github.com/ghb-n/impacta_bot">GitHub</a></sub>
 </div>
